@@ -2354,15 +2354,19 @@ a.contact-info-value:hover {
   padding-left: 2.5rem;
 }
 
-/* Honeypot field - hidden from users */
+/* Honeypot field - hidden from users without creating overflow (RTL-safe) */
 .form-website {
   position: absolute;
-  left: -9999px;
-  top: -9999px;
-  opacity: 0;
-  height: 0;
-  width: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  margin: -1px;
   overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  opacity: 0;
   pointer-events: none;
 }
 
