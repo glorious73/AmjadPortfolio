@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Personal website for Amjad Abujamous, built with Vite and Handlebars. Bilingual (English/Arabic) with RTL support, dark/light theme switching, and SEO optimization. Hosted on Cloudflare Pages at https://iamamjad.com/.
+Personal website for Amjad Abujamous, built with Vite and Handlebars. Bilingual (English/Arabic) with RTL support, dark/light theme switching, and SEO optimization. Hosted on Cloudflare Workers with static assets (Workers Builds from GitHub) at https://iamamjad.com/.
 
 ## Build & Development Commands
 
@@ -86,10 +86,11 @@ Google Apps Script backend with Google Sheets as data store:
 
 ### Contact Form API
 
-- `functions/api/contact.js` — Cloudflare Pages Function (repo root `/functions`, not part of `dist/`) that validates submissions and sends email via Resend (`https://api.resend.com/emails`)
+- `worker/index.js` — Cloudflare Worker entry (configured in `wrangler.jsonc`): routes `/api/contact` to `worker/contact.js`, everything else to static assets (`env.ASSETS`, SPA fallback)
+- `worker/contact.js` — validates submissions and sends email via Resend (`https://api.resend.com/emails`)
 - `src/js/contact.js` — POSTs JSON to `/api/contact`, checks `response.ok` and `{ ok: true }`; honeypot + timing guards on both client and server
-- Env vars: `RESEND_API_KEY` (required), `CONTACT_FROM_EMAIL` (verified Resend sender, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`) — set in Cloudflare dashboard; locally in `.dev.vars`
-- Local test: `npx wrangler pages dev dist` (functions served alongside static files)
+- Env vars: `RESEND_API_KEY` (required), `CONTACT_FROM_EMAIL` (verified Resend sender, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`) — set in Cloudflare dashboard (Variables and secrets); locally in `.dev.vars`
+- Local test: `npx wrangler dev` (Worker + assets served together, reads `wrangler.jsonc`)
 
 ### Build Plugins (vite.config.js)
 
@@ -97,7 +98,7 @@ Two custom Vite plugins run during build:
 1. **SEO Content Injector** (`scripts/seo-content-injector.js`): Injects English translations into built HTML for search engine crawlers
 2. **Blog Metadata Generator** (`scripts/blog-metadata-generator.js`): Fetches all blog posts from the API and generates individual HTML files at `dist/blog/post-{slug}.html` with proper Open Graph/Twitter Card metadata for social sharing, plus `dist/sitemap.xml`
 
-### Cloudflare Pages Routing
+### Routing (asset layer)
 
 `public/_redirects` maps section URLs like `/about`, `/projects` to hash routes on `index.html`, and `/blog` to `blog.html`. Security headers and caching live in `public/_headers`; `public/.assetsignore` keeps config files unlisted as assets.
 
@@ -124,4 +125,4 @@ Single file `src/css/style.css`:
 
 - Main branch: `master`
 - Build output: `dist/` directory
-- Deployed on Cloudflare Pages
+- Deployed on Cloudflare Workers with static assets via Workers Builds (`wrangler.jsonc` at repo root)

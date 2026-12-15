@@ -34,11 +34,11 @@ npm run preview  # Preview production build locally
 
 **Blog Backend:** Google Apps Script with Google Sheets data store (see BLOG_SETUP.md for configuration).
 
-**Contact Form API:** Cloudflare Pages Function at `functions/api/contact.js` (repo root; Pages picks it up automatically, it is not part of `dist/`). The client (`src/js/contact.js`) POSTs JSON to `/api/contact`. Required env vars (Cloudflare dashboard → Pages → Settings → Environment variables): `RESEND_API_KEY`; optional: `CONTACT_FROM_EMAIL` (must be a sender/domain verified in Resend, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`). Local dev: `npx wrangler pages dev dist` with `RESEND_API_KEY` in `.dev.vars` (gitignored).
-
 **Build Plugins:** SEO Content Injector (injects English translations for crawlers), Blog Metadata Generator (per-post HTML, OG tags, sitemap.xml).
 
-**Hosting:** Cloudflare Pages (iamamjad.com). Config lives in `public/_headers`, `public/_redirects`, `public/.assetsignore`, `public/sw.js` (service worker). Icons come from the Bootstrap Icons sprite at `public/icons.svg`, referenced as `<use href="/icons.svg#icon-name">`.
+**Hosting:** Cloudflare Workers with static assets (iamamjad.com), deployed from GitHub via Workers Builds. Config: `wrangler.jsonc` (main `worker/index.js`, assets from `dist/`, SPA not-found handling). `public/_headers`, `public/_redirects`, `public/.assetsignore` and `public/sw.js` (service worker) apply at the asset layer. Icons come from the Bootstrap Icons sprite at `public/icons.svg`, referenced as `<use href="/icons.svg#icon-name">`.
+
+**Contact Form API:** handled in `worker/index.js` → `worker/contact.js` (route `/api/contact`), sends email via Resend. Env vars (Cloudflare dashboard → the iamamjad Worker → Settings → Variables and secrets): `RESEND_API_KEY` (required), `CONTACT_FROM_EMAIL` (verified Resend sender, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`). Local dev: `npx wrangler dev` with the same vars in `.dev.vars` (gitignored).
 
 **Breakpoints:** JS breakpoints are defined once in `src/js/breakpoints.js` and must match `src/css/style.css` (≤819px mobile, 820–1199px compact tablet, ≥1200px desktop).
 

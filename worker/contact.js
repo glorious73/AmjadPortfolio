@@ -1,6 +1,6 @@
 const MAX_MESSAGE_LENGTH = 5000;
 
-function json(data, status = 200) {
+export function json(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: { 'Content-Type': 'application/json' }
@@ -16,9 +16,7 @@ function escapeHtml(value) {
     .replace(/'/g, '&#039;');
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+export async function handleContact(request, env) {
   let payload;
   try {
     payload = await request.json();
@@ -48,7 +46,7 @@ export async function onRequestPost(context) {
   }
 
   if (!env.RESEND_API_KEY) {
-    console.error('RESEND_API_KEY is not configured in Pages environment variables');
+    console.error('RESEND_API_KEY is not configured in Worker environment variables');
     return json({ ok: false, error: 'Contact form is not configured' }, 500);
   }
 
@@ -96,8 +94,4 @@ export async function onRequestPost(context) {
   }
 
   return json({ ok: true });
-}
-
-export function onRequestGet() {
-  return json({ ok: false, error: 'Method not allowed' }, 405);
 }
