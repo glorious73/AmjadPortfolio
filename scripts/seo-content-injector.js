@@ -102,6 +102,10 @@ async function injectContent(htmlFile, translations) {
     const translation = translations[key];
 
     if (translation && typeof translation === 'string') {
+      // Inputs and textareas get their translation as placeholder only
+      // (setting innerHTML would fill the field's value)
+      if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') continue;
+
       const currentContent = element.innerHTML.trim();
       // Inject if empty or placeholder
       if (!currentContent || currentContent === key || currentContent.length < 3) {

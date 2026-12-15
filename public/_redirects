@@ -1,8 +1,8 @@
+# Note: Cloudflare Pages serves /blog.html as /blog automatically (clean URLs).
+# Do not add rules pointing .html paths to their clean form or vice versa — they loop.
 /home  /#home  301
 /about  /#about  301
 /experience  /#experience  301
 /education  /#education  301
 /projects  /#projects  301
 /skills  /#skills  301
-/blog  /blog.html  301
-/contact  /contact.html  301

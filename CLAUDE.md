@@ -84,6 +84,13 @@ Google Apps Script backend with Google Sheets as data store:
 - `blog.html` — single post view page (uses `?slug=` query param)
 - See `BLOG_SETUP.md` for backend configuration
 
+### Contact Form API
+
+- `functions/api/contact.js` — Cloudflare Pages Function (repo root `/functions`, not part of `dist/`) that validates submissions and sends email via Resend (`https://api.resend.com/emails`)
+- `src/js/contact.js` — POSTs JSON to `/api/contact`, checks `response.ok` and `{ ok: true }`; honeypot + timing guards on both client and server
+- Env vars: `RESEND_API_KEY` (required), `CONTACT_FROM_EMAIL` (verified Resend sender, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`) — set in Cloudflare dashboard; locally in `.dev.vars`
+- Local test: `npx wrangler pages dev dist` (functions served alongside static files)
+
 ### Build Plugins (vite.config.js)
 
 Two custom Vite plugins run during build:

@@ -34,6 +34,8 @@ npm run preview  # Preview production build locally
 
 **Blog Backend:** Google Apps Script with Google Sheets data store (see BLOG_SETUP.md for configuration).
 
+**Contact Form API:** Cloudflare Pages Function at `functions/api/contact.js` (repo root; Pages picks it up automatically, it is not part of `dist/`). The client (`src/js/contact.js`) POSTs JSON to `/api/contact`. Required env vars (Cloudflare dashboard → Pages → Settings → Environment variables): `RESEND_API_KEY`; optional: `CONTACT_FROM_EMAIL` (must be a sender/domain verified in Resend, default `no-reply@iamamjad.com`), `CONTACT_TO_EMAIL` (default `amjadmh73@gmail.com`). Local dev: `npx wrangler pages dev dist` with `RESEND_API_KEY` in `.dev.vars` (gitignored).
+
 **Build Plugins:** SEO Content Injector (injects English translations for crawlers), Blog Metadata Generator (per-post HTML, OG tags, sitemap.xml).
 
 **Hosting:** Cloudflare Pages (iamamjad.com). Config lives in `public/_headers`, `public/_redirects`, `public/.assetsignore`, `public/sw.js` (service worker). Icons come from the Bootstrap Icons sprite at `public/icons.svg`, referenced as `<use href="/icons.svg#icon-name">`.

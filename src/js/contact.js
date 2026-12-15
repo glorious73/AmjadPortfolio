@@ -2,7 +2,7 @@ class Contact {
   constructor() {
     this.formLoadTime = null;
     this.MIN_SUBMIT_TIME_MS = 3000; // Minimum 3 seconds to fill form
-    this.ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbxFe2ZcGl5goiMK6z3OHIVCDW-4llMg-oLapSGmBOB3-1UQkXwPT3yBXOaFsAedmGC43A/exec';
+    this.ENDPOINT_URL = import.meta.env.VITE_CONTACT_ENDPOINT || '/api/contact';
   }
 
   static getInstance() {
@@ -67,34 +67,42 @@ class Contact {
     // Ensure lang field is up to date before submission
     this.updateLanguageField();
 
-    // Prepare form data - exclude honeypot
-    const data = new FormData(form);
-    data.delete('website');
+    // Prepare form data (honeypot included so the server can catch bots)
+    const data = Object.fromEntries(new FormData(form).entries());
 
     try {
-      await fetch(this.ENDPOINT_URL, {
+      const response = await fetch(this.ENDPOINT_URL, {
         method: 'POST',
-        body: data
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
       });
+
+      let result = null;
+      try {
+        result = await response.json();
+      } catch (parseErr) {
+        // Non-JSON response; treated as failure below
+      }
+
+      if (!response.ok || !result || result.ok !== true) {
+        throw new Error((result && result.error) || `HTTP ${response.status}`);
+      }
 
       button.setAttribute('aria-busy', 'false');
 
       // Show success SVG icon
       btnText.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M13.854 3.646a.5.5 0 0 1 0 .708l-7 7a.5.5 0 0 1-.708 0l-3.5-3.5a.5.5 0 1 1 .708-.708L6.5 10.293l6.646-6.647a.5.5 0 0 1 .708 0"/>
-        </svg>
+        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="/icons.svg#check-circle-fill"></use></svg>
       `;
       button.classList.add('success');
 
     } catch (err) {
+      console.error('Contact form submission failed:', err);
       button.setAttribute('aria-busy', 'false');
 
       // Show error SVG icon
       btnText.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
-          <path d="M2.146 2.854a.5.5 0 1 1 .708-.708L8 7.293l5.146-5.147a.5.5 0 0 1 .708.708L8.707 8l5.147 5.146a.5.5 0 0 1-.708.708L8 8.707l-5.146 5.147a.5.5 0 0 1-.708-.708L7.293 8z"/>
-        </svg>
+        <svg class="icon" width="24" height="24" aria-hidden="true"><use href="/icons.svg#x-circle-fill"></use></svg>
       `;
       button.classList.add('error');
 
