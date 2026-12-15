@@ -12,10 +12,11 @@ class ThemeManager {
   }
   
   init() {
-    // Load saved theme or detect device preference
+    // Theme may already be set by the inline head script (FOUC prevention)
+    const presetTheme = document.documentElement.getAttribute('data-theme');
     const savedTheme = localStorage.getItem('theme');
     const deviceTheme = this.getDeviceThemePreference();
-    const theme = savedTheme || deviceTheme;
+    const theme = presetTheme || savedTheme || deviceTheme;
     this.setTheme(theme);
     
     // Add event listeners
@@ -50,26 +51,19 @@ class ThemeManager {
   }
   
   updateThemeUI(theme) {
+    const iconId = theme === 'dark' ? '/icons.svg#sun' : '/icons.svg#moon';
+    const label = theme === 'dark' ? 'Light' : 'Dark';
+
     // Update desktop theme toggle
     if (this.themeIcon && this.themeText) {
-      if (theme === 'dark') {
-        this.themeIcon.textContent = '☀️';
-        this.themeText.textContent = 'Light';
-      } else {
-        this.themeIcon.textContent = '🌙';
-        this.themeText.textContent = 'Dark';
-      }
+      this.themeIcon.querySelector('use')?.setAttribute('href', iconId);
+      this.themeText.textContent = label;
     }
-    
+
     // Update mobile theme toggle
     if (this.mobileThemeIcon && this.mobileThemeText) {
-      if (theme === 'dark') {
-        this.mobileThemeIcon.textContent = '☀️';
-        this.mobileThemeText.textContent = 'Light';
-      } else {
-        this.mobileThemeIcon.textContent = '🌙';
-        this.mobileThemeText.textContent = 'Dark';
-      }
+      this.mobileThemeIcon.querySelector('use')?.setAttribute('href', iconId);
+      this.mobileThemeText.textContent = label;
     }
   }
 }

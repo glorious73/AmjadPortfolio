@@ -12,8 +12,24 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <!-- Locale for bilingual support -->
-  <meta property="locale" content="en_US">
-  <meta property="locale:alternate" content="ar_SA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+
+  <!-- Hreflang alternates (language handled client-side) -->
+  <link rel="alternate" hreflang="en" href="https://iamamjad.com/blog.html">
+  <link rel="alternate" hreflang="ar" href="https://iamamjad.com/blog.html">
+  <link rel="alternate" hreflang="x-default" href="https://iamamjad.com/blog.html">
+
+  <!-- Apply saved/theme-preferred color scheme before paint (FOUC prevention) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Preconnect hints for faster loading -->
   <link rel="preconnect" href="https://cdn.quilljs.com">
@@ -25,14 +41,14 @@
   <meta property="og:url" content="https://iamamjad.com/blog.html">
   <meta property="og:title" content="Amjad Abujamous - Blog">
   <meta property="og:description" content="Technical blog posts by Amjad Abujamous">
-  <meta property="og:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="og:image" content="https://iamamjad.com/profile/amjad-profile.webp">
 
   <!-- Twitter -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://iamamjad.com/blog.html">
   <meta property="twitter:title" content="Amjad Abujamous - Blog">
   <meta property="twitter:description" content="Technical blog posts by Amjad Abujamous">
-  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad-profile.webp">
 
   <link rel="canonical" href="https://iamamjad.com/blog.html">
   <meta name="theme-color" content="#1a1a1a">
@@ -42,8 +58,9 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
   <link rel="manifest" href="/site.webmanifest">
 
-  <!-- Quill Snow Theme for Blog Post Rendering -->
-  <link href="https://cdn.quilljs.com/2.0.3/quill.snow.css" rel="stylesheet">
+  <!-- Quill Snow Theme for Blog Post Rendering (loaded non-blocking) -->
+  <link href="https://cdn.quilljs.com/2.0.3/quill.snow.css" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://cdn.quilljs.com/2.0.3/quill.snow.css" rel="stylesheet"></noscript>
 
   <!-- FOUC Prevention - Hide content initially, allow crawlers to see content -->
   <style id="initialStyles">

@@ -34,7 +34,11 @@ npm run preview  # Preview production build locally
 
 **Blog Backend:** Google Apps Script with Google Sheets data store (see BLOG_SETUP.md for configuration).
 
-**Build Plugins:** SEO Content Injector (injects English translations for crawlers), Netlify config copy.
+**Build Plugins:** SEO Content Injector (injects English translations for crawlers), Blog Metadata Generator (per-post HTML, OG tags, sitemap.xml).
+
+**Hosting:** Cloudflare Pages (iamamjad.com). Config lives in `public/_headers`, `public/_redirects`, `public/.assetsignore`, `public/sw.js` (service worker). Icons come from the Bootstrap Icons sprite at `public/icons.svg`, referenced as `<use href="/icons.svg#icon-name">`.
+
+**Breakpoints:** JS breakpoints are defined once in `src/js/breakpoints.js` and must match `src/css/style.css` (≤819px mobile, 820–1199px compact tablet, ≥1200px desktop).
 
 ## Code Style Guidelines
 

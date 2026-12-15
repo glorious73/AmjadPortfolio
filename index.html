@@ -10,15 +10,28 @@
   <meta name="keywords" content="Amjad Abujamous, software engineer, tech enthusiast, full-stack developer, web development, mobile development, cloud computing, C#, JavaScript, Python, .NET, Vue.js, Node.js, personal site, Riyadh, Saudi Arabia">
   <meta name="author" content="Amjad Abujamous">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
-  <meta name="language" content="English">
-  <meta name="revisit-after" content="7 days">
 
   <!-- Locale for bilingual support -->
-  <meta property="locale" content="en_US">
-  <meta property="locale:alternate" content="ar_SA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+
+  <!-- Hreflang alternates (language handled client-side) -->
+  <link rel="alternate" hreflang="en" href="https://iamamjad.com/">
+  <link rel="alternate" hreflang="ar" href="https://iamamjad.com/">
+  <link rel="alternate" hreflang="x-default" href="https://iamamjad.com/">
+
+  <!-- Apply saved/theme-preferred color scheme before paint (FOUC prevention) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Preconnect hints for faster loading -->
-  <link rel="preconnect" href="https://cdn.quilljs.com">
   <link rel="dns-prefetch" href="https://drive.google.com">
   <link rel="dns-prefetch" href="https://script.google.com">
   
@@ -27,7 +40,7 @@
   <meta property="og:url" content="https://iamamjad.com/">
   <meta property="og:title" content="Amjad Abujamous - Software Engineer & Tech Enthusiast">
   <meta property="og:description" content="Personal site of Amjad Abujamous, Software Engineer & Tech Enthusiast specializing in full-stack development and cloud solutions.">
-  <meta property="og:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="og:image" content="https://iamamjad.com/profile/amjad-profile.webp">
   <meta property="og:image:alt" content="Amjad Abujamous - Software Engineer & Tech Enthusiast">
   <meta property="og:site_name" content="Amjad Abujamous">
   
@@ -36,7 +49,7 @@
   <meta property="twitter:url" content="https://iamamjad.com/">
   <meta property="twitter:title" content="Amjad Abujamous - Software Engineer & Tech Enthusiast">
   <meta property="twitter:description" content="Personal site of Amjad Abujamous, Software Engineer & Tech Enthusiast specializing in full-stack development and cloud solutions.">
-  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad-profile.webp">
   <meta property="twitter:image:alt" content="Amjad Abujamous - Software Engineer & Tech Enthusiast">
 
   <!-- Additional SEO -->
@@ -142,9 +155,6 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Amjad">
-
-  <!-- Quill Snow Theme for Blog Post Rendering -->
-  <link href="https://cdn.quilljs.com/2.0.3/quill.snow.css" rel="stylesheet">
 
   <!-- FOUC Prevention & Loading Screen Styles -->
   <style id="initialStyles">

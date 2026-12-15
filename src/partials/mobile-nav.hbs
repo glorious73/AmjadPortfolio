@@ -2,7 +2,10 @@
   <div class="mobile-nav-header">
     <div class="mobile-nav-profile">
       <div class="mobile-profile-image">
-        <img src="/profile/amjad profile pic.png" alt="Amjad Abujamous - Software Engineer" loading="eager" decoding="async" />
+        <picture>
+          <source srcset="/profile/amjad-profile-240.webp" type="image/webp">
+          <img src="/profile/amjad profile pic.png" width="200" height="200" alt="Amjad Abujamous - Software Engineer" loading="eager" decoding="async" />
+        </picture>
       </div>
       <div>
         <h2 data-i18n="name">Amjad Abujamous</h2>
@@ -31,7 +34,7 @@
     <!-- Mobile Theme Switcher -->
     <div class="mobile-theme-switcher" role="group" aria-label="Theme settings">
       <button class="theme-btn" id="mobileThemeToggle" aria-label="Toggle between light and dark theme" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-icon" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="/icons.svg#moon"></use></svg></span>
         <span class="theme-text">Dark</span>
       </button>
     </div>

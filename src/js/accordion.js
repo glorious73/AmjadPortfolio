@@ -1,9 +1,11 @@
 // Mobile Accordion System
+import { mobileMedia } from './breakpoints.js';
+
 class MobileAccordion {
   constructor() {
     this.sections = [];
     this.isMobile = false;
-    this.mediaQuery = window.matchMedia('(max-width: 1024px)');
+    this.mediaQuery = mobileMedia;
     this.initialized = false;
 
     // Sections to convert (home excluded - stays always visible)
@@ -74,8 +76,8 @@ class MobileAccordion {
       iconSpan.className = 'accordion-icon';
       iconSpan.setAttribute('aria-hidden', 'true');
       iconSpan.innerHTML = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-          <path fill-rule="evenodd" d="M1.646 4.646a.5.5 0 0 1 .708 0L8 10.293l5.646-5.647a.5.5 0 0 1 .708.708l-6 6a.5.5 0 0 1-.708 0l-6-6a.5.5 0 0 1 0-.708z"/>
+        <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+          <use href="/icons.svg#chevron-down"></use>
         </svg>
       `;
       header.appendChild(iconSpan);
@@ -87,10 +89,15 @@ class MobileAccordion {
       contentWrapper.setAttribute('role', 'region');
       contentWrapper.setAttribute('aria-labelledby', `${id}-header`);
 
+      // Inner wrapper enables smooth grid-rows expand/collapse animation
+      const innerWrapper = document.createElement('div');
+      innerWrapper.className = 'accordion-inner';
+
       // Move content elements into wrapper
       contentElements.forEach(el => {
-        contentWrapper.appendChild(el);
+        innerWrapper.appendChild(el);
       });
+      contentWrapper.appendChild(innerWrapper);
 
       // Replace original title with header and add content wrapper
       title.replaceWith(header);

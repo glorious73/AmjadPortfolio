@@ -77,6 +77,8 @@ export function blogMetadataGenerator() {
         }
 
         console.log(`[Blog Metadata Generator] Generated ${generatedCount} blog post files.\n`);
+
+        await generateSitemap(distPath, data.posts);
       } catch (error) {
         console.error('[Blog Metadata Generator] Error:', error.message);
         console.warn('[Blog Metadata Generator] Skipping blog post generation due to error.');
@@ -90,8 +92,12 @@ async function generateBlogPostHtml(post, postUrl, templatePath) {
   const excerpt = post.excerpt || post.metaDescription || '';
   const description = excerpt.length > 160 ? excerpt.substring(0, 157) + '...' : excerpt;
   const updatedAt = post.updatedAt || post.date;
-  const imageUrl = post.image ? getImageUrl(post.image, 1200) : 'https://iamamjad.com/profile/amjad%20profile%20pic.png';
-  const localImagePath = post.image ? `/images/blog/${post.slug}.jpg` : '/profile/amjad profile pic.png';
+  const imageUrl = post.image ? getImageUrl(post.image, 1200) : null;
+  const candidates = post.slug ? [`${post.slug}.jpg`, `${post.slug}.webp`] : [];
+  const existingLocal = candidates.find(f => fs.existsSync(path.resolve(process.cwd(), 'public', 'images', 'blog', f)));
+  const localImagePath = existingLocal
+    ? `https://iamamjad.com/images/blog/${encodeURIComponent(existingLocal)}`
+    : (imageUrl || 'https://iamamjad.com/profile/amjad-profile.webp');
   const dir = (post.lang && post.lang === 'ar') ? 'rtl' : 'ltr';
   const lang = post.lang || 'en';
 
@@ -114,8 +120,8 @@ async function generateBlogPostHtml(post, postUrl, templatePath) {
   const metaKeywords = document.querySelector('meta[name="keywords"]');
   if (metaKeywords) metaKeywords.setAttribute('content', `Amjad Abujamous, software engineer, blog, ${escapeHtml(title)}`);
 
-  const localeEl = document.querySelector('meta[property="locale"]');
-  const localeAltEl = document.querySelector('meta[property="locale:alternate"]');
+  const localeEl = document.querySelector('meta[property="og:locale"]');
+  const localeAltEl = document.querySelector('meta[property="og:locale:alternate"]');
   if (localeEl) localeEl.setAttribute('content', lang === 'ar' ? 'ar_SA' : 'en_US');
   if (localeAltEl) localeAltEl.setAttribute('content', lang === 'ar' ? 'en_US' : 'ar_SA');
 
@@ -177,6 +183,36 @@ async function generateBlogPostHtml(post, postUrl, templatePath) {
   }
 
   return dom.serialize();
+}
+
+async function generateSitemap(distPath, posts) {
+  const SITE = 'https://iamamjad.com';
+  const today = new Date().toISOString().split('T')[0];
+
+  const entries = [
+    { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly', lastmod: today },
+    { loc: `${SITE}/blog.html`, priority: '0.9', changefreq: 'weekly', lastmod: today },
+    { loc: `${SITE}/contact.html`, priority: '0.7', changefreq: 'monthly', lastmod: today }
+  ];
+
+  (posts || []).forEach(post => {
+    if (!post.slug) return;
+    const lastmod = String(post.updatedAt || post.date || '').split('T')[0] || today;
+    entries.push({
+      loc: `${SITE}/blog.html?slug=${encodeURIComponent(post.slug)}`,
+      changefreq: 'monthly',
+      lastmod
+    });
+  });
+
+  const body = entries.map(e =>
+    `  <url>\n    <loc>${escapeHtml(e.loc)}</loc>\n    <lastmod>${e.lastmod}</lastmod>\n    <changefreq>${e.changefreq}</changefreq>${e.priority ? `\n    <priority>${e.priority}</priority>` : ''}\n  </url>`
+  ).join('\n');
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`;
+
+  await fsExtra.writeFile(path.join(distPath, 'sitemap.xml'), xml, 'utf-8');
+  console.log(`[Blog Metadata Generator] Updated sitemap.xml (${entries.length} URLs).\n`);
 }
 
 function getImageUrl(image, size) {

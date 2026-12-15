@@ -1,3 +1,5 @@
+import { mobileMedia } from './breakpoints.js';
+
 document.addEventListener('DOMContentLoaded', function() {
   const burgerMenu = document.getElementById('burgerMenu');
   const mobileNavPanel = document.getElementById('mobileNavPanel');
@@ -74,8 +76,7 @@ document.addEventListener('DOMContentLoaded', function() {
         // Scroll to section with offset for mobile nav
         const mobileNav = document.querySelector('.mobile-nav');
         const mobileNavHeight = mobileNav ? mobileNav.offsetHeight : 0;
-        const isMobile = window.innerWidth <= 1024;
-        const offset = isMobile ? mobileNavHeight + 16 : 0;
+        const offset = mobileMedia.matches ? mobileNavHeight + 16 : 0;
 
         const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
 
@@ -121,6 +122,47 @@ document.addEventListener('DOMContentLoaded', function() {
     section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
     observer.observe(section);
   });
+
+  // Scroll spy: highlight nav item of the section currently in view
+  const navLinksBySection = new Map();
+  document.querySelectorAll('.nav-link, .bottom-nav-item').forEach(link => {
+    const href = link.getAttribute('href') || '';
+    const hashIndex = href.indexOf('#');
+    if (hashIndex === -1) return;
+    const id = href.substring(hashIndex + 1);
+    if (!navLinksBySection.has(id)) navLinksBySection.set(id, []);
+    navLinksBySection.get(id).push(link);
+  });
+
+  const spySections = Array.from(document.querySelectorAll('.main-content .section[id]'));
+  let spyTicking = false;
+
+  const updateActiveLink = () => {
+    const probe = window.innerHeight * 0.35;
+    let current = spySections[0];
+    spySections.forEach(section => {
+      if (section.getBoundingClientRect().top - probe <= 0) current = section;
+    });
+    // Near the bottom of the page, always activate the last section
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      current = spySections[spySections.length - 1];
+    }
+    navLinksBySection.forEach((links, id) => {
+      links.forEach(link => link.classList.toggle('active', id === (current ? current.id : null)));
+    });
+  };
+
+  window.addEventListener('scroll', () => {
+    if (!spyTicking) {
+      spyTicking = true;
+      requestAnimationFrame(() => {
+        spyTicking = false;
+        updateActiveLink();
+      });
+    }
+  }, { passive: true });
+
+  updateActiveLink();
 
   // Update organization links from translations
   function updateOrgLinks() {

@@ -2,7 +2,10 @@
   <div class="sidebar-content">
     <div class="profile-section">
       <div class="profile-image">
-        <img src="/profile/amjad profile pic.png" alt="Amjad Abujamous - Software Engineer" loading="eager" decoding="async" />
+        <picture>
+          <source srcset="/profile/amjad-profile-240.webp" type="image/webp">
+          <img src="/profile/amjad profile pic.png" width="200" height="200" alt="Amjad Abujamous - Software Engineer" loading="eager" decoding="async" />
+        </picture>
       </div>
       <h2 data-i18n="name">Your Name</h2>
       <p class="title" data-i18n="title">Web Developer</p>
@@ -22,7 +25,7 @@
     <!-- Theme Switcher -->
     <div class="theme-switcher" role="group" aria-label="Theme settings">
       <button class="theme-btn" id="themeToggle" aria-label="Toggle between light and dark theme" aria-pressed="false">
-        <span class="theme-icon" aria-hidden="true">🌙</span>
+        <span class="theme-icon" aria-hidden="true"><svg class="icon" width="16" height="16"><use href="/icons.svg#moon"></use></svg></span>
         <span class="theme-text">Dark</span>
       </button>
     </div>

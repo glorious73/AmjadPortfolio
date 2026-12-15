@@ -12,8 +12,24 @@
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 
   <!-- Locale for bilingual support -->
-  <meta property="locale" content="en_US">
-  <meta property="locale:alternate" content="ar_SA">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="ar_SA">
+
+  <!-- Hreflang alternates (language handled client-side) -->
+  <link rel="alternate" hreflang="en" href="https://iamamjad.com/contact.html">
+  <link rel="alternate" hreflang="ar" href="https://iamamjad.com/contact.html">
+  <link rel="alternate" hreflang="x-default" href="https://iamamjad.com/contact.html">
+
+  <!-- Apply saved/theme-preferred color scheme before paint (FOUC prevention) -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem('theme') ||
+          (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
 
   <!-- Preconnect hints for faster loading -->
   <link rel="dns-prefetch" href="https://script.google.com">
@@ -23,7 +39,7 @@
   <meta property="og:url" content="https://iamamjad.com/contact.html">
   <meta property="og:title" content="Contact - Amjad Abujamous">
   <meta property="og:description" content="Get in touch with Amjad Abujamous for collaboration, consulting, or software development inquiries.">
-  <meta property="og:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="og:image" content="https://iamamjad.com/profile/amjad-profile.webp">
   <meta property="og:site_name" content="Amjad Abujamous">
 
   <!-- Twitter -->
@@ -31,7 +47,7 @@
   <meta property="twitter:url" content="https://iamamjad.com/contact.html">
   <meta property="twitter:title" content="Contact - Amjad Abujamous">
   <meta property="twitter:description" content="Get in touch with Amjad Abujamous for collaboration, consulting, or software development inquiries.">
-  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad%20profile%20pic.png">
+  <meta property="twitter:image" content="https://iamamjad.com/profile/amjad-profile.webp">
 
   <!-- Additional SEO -->
   <link rel="canonical" href="https://iamamjad.com/contact.html">

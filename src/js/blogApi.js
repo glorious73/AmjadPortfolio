@@ -1,6 +1,7 @@
 // Blog API Service
-// Replace with your actual deployment ID
-const API_BASE_URL = 'https://script.google.com/macros/s/AKfycbzvBWE07omolFyrO7rA-zDjifaRRKCvCnI-3ikjdxn1FA0mFhddW-pddQ0L4NptUsAObQ/exec';
+// Default deployment ID; override at build time with VITE_BLOG_API_URL
+const DEFAULT_API_BASE_URL = 'https://script.google.com/macros/s/AKfycbzvBWE07omolFyrO7rA-zDjifaRRKCvCnI-3ikjdxn1FA0mFhddW-pddQ0L4NptUsAObQ/exec';
+const API_BASE_URL = import.meta.env.VITE_BLOG_API_URL || DEFAULT_API_BASE_URL;
 
 class BlogAPI {
   constructor(baseUrl) {
