@@ -9,7 +9,7 @@ class MobileAccordion {
     this.initialized = false;
 
     // Sections to convert (home excluded - stays always visible)
-    this.sectionIds = ['about', 'experience', 'education', 'projects', 'skills', 'blog', 'contact'];
+    this.sectionIds = ['about', 'whatido', 'experience', 'education', 'projects', 'skills', 'blog', 'contact'];
 
     this.init();
   }

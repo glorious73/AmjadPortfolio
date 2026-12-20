@@ -18,6 +18,15 @@ class Contact {
       this.formLoadTime = Date.now();
       form.addEventListener('submit', (e) => this.submit(e, form));
 
+      // Pre-select topic from ?topic= query parameter (services page CTAs)
+      const topicParam = new URLSearchParams(window.location.search).get('topic');
+      if (topicParam) {
+        const select = form.querySelector('#Topic');
+        if (select && [...select.options].some(o => o.value === topicParam)) {
+          select.value = topicParam;
+        }
+      }
+
       // Set language field based on current app state
       this.updateLanguageField();
 

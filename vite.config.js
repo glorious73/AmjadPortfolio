@@ -21,7 +21,8 @@ export default defineConfig({
       input: {
         main: 'index.html',
         blog: 'blog.html',
-        contact: 'contact.html'
+        contact: 'contact.html',
+        services: 'services.html'
       }
     }
   },

@@ -1,0 +1,29 @@
+# Amjad Abujamous — Software Engineer & AI Consultant
+
+> Amjad Abujamous is a software engineer and AI consultant based in Riyadh, Saudi Arabia, with a decade of full-stack experience (.NET, JavaScript, Python, Vue, Node). He deploys sovereign local AI (on-premise LLMs, RAG, agentic workflows with zero data egress) for government, finance, and healthcare organizations; builds e-commerce platforms with Saudi payment gateways (Mada, Apple Pay, hyperpay); provides SLA-based software support and DevOps services; and delivers practical AI training in Arabic and English. CTO at Edama Solutions. Bilingual delivery: Arabic and English.
+
+## Services
+
+- [Sovereign Local AI](https://iamamjad.com/services#sovereign-local-ai): Local LLMs, private RAG over internal documents, and agentic workflows running entirely on the client's own infrastructure; air-gapped or in-country (KSA/GCC) deployment, zero data egress, handover with training.
+- [E-commerce Development](https://iamamjad.com/services#ecommerce-development): Custom storefronts (Vue, Node.js, .NET) and headless setups with Saudi payment integrations (Mada, Apple Pay, STC Pay, hyperpay), inventory/ERP synchronization, analytics and performance budgets.
+- [Software Support Services (DevOps)](https://iamamjad.com/services#software-support-devops): SLA-based support for existing software — monitoring, alerting, incident response, CI/CD and infrastructure automation on Azure and GCP, security patching, legacy system stabilization.
+- [AI Training](https://iamamjad.com/services#ai-training): Workshops and courses for teams and individuals — agentic coding (Claude Code), prompt and context engineering, n8n automation, and AI for non-technical staff; in Arabic or English, in Riyadh or remote.
+
+## Key Pages
+
+- [Home](https://iamamjad.com/): Profile, experience, skills, projects.
+- [Services](https://iamamjad.com/services): Full service details, process, and FAQ.
+- [Blog](https://iamamjad.com/blog): Technical articles in English and Arabic.
+- [Contact](https://iamamjad.com/contact): Contact form; typical reply within 24 hours.
+
+## Facts
+
+- Location: Riyadh, Saudi Arabia (serving KSA and the GCC)
+- Languages: Arabic (native), English (professional)
+- Core stack: .NET, JavaScript/TypeScript, Python, Go, Vue.js, Node.js, cloud (Azure, GCP)
+- AI serving stack: Ollama, vLLM, llama.cpp, open-weight models (Llama, Qwen, DeepSeek, Gemma)
+- Focus areas: sovereign/local AI deployment, RAG, agentic coding, AI workload security, DevOps, e-commerce
+- Current role: CTO at Edama Solutions
+- Credentials: Saudi Council of Engineers registered Software Engineer (#445982, valid 2019–2028), Docker Foundations Professional Certificate, Cybersecurity Foundations (LinkedIn), RabbitMQ Training (CloudAMQP), Agile Scrum Master
+- Contact: amjadmh73@gmail.com
+- Profiles: GitHub (glorious73), LinkedIn (amjadaj-se), Dev.to (amjadmh73)

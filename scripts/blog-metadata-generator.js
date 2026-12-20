@@ -79,6 +79,7 @@ export function blogMetadataGenerator() {
         console.log(`[Blog Metadata Generator] Generated ${generatedCount} blog post files.\n`);
 
         await generateSitemap(distPath, data.posts);
+        await generateLlmsFull(distPath, data.posts);
       } catch (error) {
         console.error('[Blog Metadata Generator] Error:', error.message);
         console.warn('[Blog Metadata Generator] Skipping blog post generation due to error.');
@@ -152,6 +153,29 @@ async function generateBlogPostHtml(post, postUrl, templatePath) {
   const canonicalEl = document.querySelector('link[rel="canonical"]');
   if (canonicalEl) canonicalEl.setAttribute('href', postUrl);
 
+  // BlogPosting structured data for SEO and AI answer engines
+  const toIsoDate = (value) => {
+    const d = new Date(value);
+    return isNaN(d.getTime()) ? new Date().toISOString().split('T')[0] : d.toISOString().split('T')[0];
+  };
+  const blogPosting = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    'mainEntityOfPage': { '@type': 'WebPage', '@id': postUrl },
+    'headline': title,
+    'description': description,
+    'image': localImagePath,
+    'author': { '@type': 'Person', 'name': 'Amjad Abujamous', 'url': 'https://iamamjad.com/#person' },
+    'publisher': { '@type': 'Person', 'name': 'Amjad Abujamous', 'url': 'https://iamamjad.com/' },
+    'datePublished': toIsoDate(post.date || post.publishedAt || updatedAt),
+    'dateModified': toIsoDate(updatedAt),
+    'inLanguage': lang === 'ar' ? 'ar' : 'en'
+  };
+  const ldScript = document.createElement('script');
+  ldScript.setAttribute('type', 'application/ld+json');
+  ldScript.textContent = JSON.stringify(blogPosting);
+  document.querySelector('head').appendChild(ldScript);
+
   const existingVersionMeta = document.querySelector('meta[name="post-version"]');
   if (existingVersionMeta) existingVersionMeta.remove();
 
@@ -185,12 +209,33 @@ async function generateBlogPostHtml(post, postUrl, templatePath) {
   return dom.serialize();
 }
 
+async function generateLlmsFull(distPath, posts) {
+  const SITE = 'https://iamamjad.com';
+  const llmsBase = await fsExtra.readFile(path.resolve(process.cwd(), 'public', 'llms.txt'), 'utf-8').catch(() => '');
+
+  const postSections = (posts || [])
+    .filter(p => p.slug)
+    .map(post => {
+      const url = `${SITE}/blog/post-${post.slug}.html`;
+      const excerpt = String(post.excerpt || post.metaDescription || '').trim();
+      const date = String(post.updatedAt || post.date || '').split('T')[0];
+      const lang = post.lang === 'ar' ? 'Arabic' : 'English';
+      return `## Article: ${post.title}\n\nURL: ${url}\nDate: ${date}\nLanguage: ${lang}\n\n${excerpt}\n`;
+    })
+    .join('\n');
+
+  const content = `${llmsBase}\n\n## Blog Articles\n\n${postSections}`;
+  await fsExtra.writeFile(path.join(distPath, 'llms-full.txt'), content, 'utf-8');
+  console.log(`[Blog Metadata Generator] Generated llms-full.txt (${posts.length} articles).\n`);
+}
+
 async function generateSitemap(distPath, posts) {
   const SITE = 'https://iamamjad.com';
   const today = new Date().toISOString().split('T')[0];
 
   const entries = [
     { loc: `${SITE}/`, priority: '1.0', changefreq: 'weekly', lastmod: today },
+    { loc: `${SITE}/services`, priority: '0.9', changefreq: 'monthly', lastmod: today },
     { loc: `${SITE}/blog.html`, priority: '0.9', changefreq: 'weekly', lastmod: today },
     { loc: `${SITE}/contact.html`, priority: '0.7', changefreq: 'monthly', lastmod: today }
   ];

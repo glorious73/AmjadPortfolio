@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .dev.vars
+
+# Wrangler local state
+.wrangler/

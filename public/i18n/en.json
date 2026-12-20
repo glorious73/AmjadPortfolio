@@ -9,7 +9,8 @@
     "projects": "Projects",
     "skills": "Skills",
     "blog": "Blog",
-    "contact": "Contact"
+    "contact": "Contact",
+    "services": "Services"
   },
   "sections": {
     "home": {
@@ -99,37 +100,61 @@
       }
     },
     "skills": {
-      "title": "Skills",
-      "categories": {
-        "frontend": "Frontend",
-        "backend": "Backend",
-        "tools": "Tools"
-      },
-      "items": {
-        "frontend": {
-          "htmlCss": "HTML5, CSS3",
-          "frameworks": "Bootstrap, Tailwind CSS",
-          "languages": "JavaScript, TypeScript",
-          "frameworks2": "Vue.js, Web Components",
-          "mobile": "Nativescript, Flutter, Avalonia UI"
+      "title": "Skills & Capabilities",
+      "cards": {
+        "aiHardware": {
+          "title": "AI Hardware & Device Sizing",
+          "tagline": "The right model, on the right machine, at the right cost.",
+          "i1": "VRAM and unified-memory budgeting for real workloads",
+          "i2": "Workstation vs Mac Studio vs GPU-server decisions",
+          "i3": "Quantization trade-offs: quality vs speed vs fit",
+          "i4": "Air-gapped and in-country deployment specs"
         },
-        "backend": {
-          "nodejs": "Node.js, Express",
-          "dotnet": "ASP.NET Core, C#",
-          "python": "Python, Flask",
-          "go": "Go, PocketBase",
-          "databases": "PostgreSQL and other Relational Databases"
+        "localModels": {
+          "title": "Local Model Selection & Serving",
+          "tagline": "Run the optimal open-weight model for each job.",
+          "i1": "Evaluating Llama, Qwen, DeepSeek and Gemma-class models",
+          "i2": "Serving with Ollama, vLLM, and llama.cpp",
+          "i3": "Private model endpoints with API access control",
+          "i4": "Context-length, concurrency and throughput tuning"
         },
-        "tools": {
-          "git": "Git",
-          "docker": "Docker",
-          "bundlers": "Bundlers: Webpack, Parcel, Vite",
-          "terminal": "Terminal: Linux Bash, PowerShell",
-          "codingAgents": "AI Agents: Claude Code, Open Code, n8n",
-          "presentations": "Presentations: PowerPoint, Google Slides, Gamma, Canva, HTML/CSS",
-          "editors": "Text Editors: Visual Studio Code, Zed"
+        "appliedAI": {
+          "title": "Applied AI Engineering",
+          "tagline": "AI that ships into real business processes.",
+          "i1": "RAG systems over internal documents and data",
+          "i2": "Agentic workflows with Claude Code, OpenCode, and n8n",
+          "i3": "Prompt and context engineering with evaluations",
+          "i4": "AI automation design for finance, operations, and admin teams"
+        },
+        "cybersecurity": {
+          "title": "Cybersecurity for AI Workloads",
+          "tagline": "Powerful AI that data leaks cannot touch.",
+          "i1": "Application security reviews and threat modeling",
+          "i2": "Hardening and sandboxing autonomous agents",
+          "i3": "Securing private model endpoints and API keys",
+          "i4": "Data residency and compliance posture for regulated sectors"
+        },
+        "devops": {
+          "title": "DevOps & Cloud",
+          "tagline": "Keep it running, keep it improving.",
+          "i1": "CI/CD pipelines and infrastructure automation",
+          "i2": "Containerized deployments on Azure and GCP",
+          "i3": "Monitoring, alerting, and incident response",
+          "i4": "Self-hosted infrastructure for AI and business apps"
+        },
+        "foundations": {
+          "title": "Engineering Foundations",
+          "tagline": "A decade of shipping software end-to-end.",
+          "i1": ".NET / C#, Node.js, Python, Go",
+          "i2": "JavaScript & TypeScript, Vue.js, web components",
+          "i3": "PostgreSQL and relational data modeling",
+          "i4": "Mobile & desktop: Flutter, NativeScript, Avalonia UI"
         }
-      }
+      },
+      "certsHeading": "Certifications",
+      "licenseBadge": "Professional License",
+      "sceIssuer": "Saudi Council of Engineers",
+      "sceMeta": "Software Engineer · #445982 · Valid 2019–2028"
     },
     "contact": {
       "title": "Contact",
@@ -143,6 +168,19 @@
       "formTitle": "Send a Message",
       "formCta": "Have a project idea or question? Fill out the contact form and I'll respond within 24 hours.",
       "formButton": "Contact Form"
+    },
+    "whatido": {
+      "title": "What I Do",
+      "intro": "Four ways I help organizations ship software and put AI to work — details on the services page.",
+      "w1": "Sovereign Local AI",
+      "w1d": "Local LLMs, RAG, and agents running entirely on your own infrastructure.",
+      "w2": "E-commerce Development",
+      "w2d": "Fast stores with Saudi payments, inventory, and ERP sync.",
+      "w3": "Software Support & DevOps",
+      "w3d": "Monitoring, CI/CD, and rescue for systems that must not fail.",
+      "w4": "AI Training",
+      "w4d": "Practical Arabic/English courses for technical and non-technical teams.",
+      "cta": "Explore Services"
     }
   },
   "blog": {
@@ -168,8 +206,8 @@
     "shareTitle": "Share this article"
   },
   "meta": {
-    "title": "Amjad Abujamous - Software Engineer & Tech Enthusiast",
-    "description": "Personal site of Amjad Abujamous, Software Engineer & Tech Enthusiast specializing in full-stack development and cloud solutions."
+    "title": "Amjad Abujamous — Software Engineer & AI Consultant | Riyadh, Saudi Arabia",
+    "description": "Full-stack engineer and CTO with deep expertise in .NET, JavaScript, Python and cloud. I deploy sovereign local AI for organizations, build e-commerce with Saudi payment gateways, run DevOps support, and train teams in practical AI — based in Riyadh, Saudi Arabia."
   },
   "contactPage": {
     "meta": {
@@ -198,8 +236,97 @@
       "topicCollaboration": "Collaboration",
       "message": "Message",
       "messagePlaceholder": "Your message...",
-      "submit": "Send Message"
+      "submit": "Send Message",
+      "topicSovereign": "Sovereign Local AI",
+      "topicEcommerce": "E-commerce Development",
+      "topicDevops": "Software Support (DevOps)",
+      "topicTraining": "AI Training"
     },
+    "backToHome": "Back to Home"
+  },
+  "servicesPage": {
+    "meta": {
+      "title": "Services — Sovereign Local AI, E-commerce, DevOps & AI Training | Amjad Abujamous",
+      "description": "Sovereign local AI deployment on your own infrastructure, e-commerce development with Saudi payment gateways, SLA-based software support (DevOps), and hands-on AI training in Arabic or English — for organizations in Riyadh and across the MENA region."
+    },
+    "title": "Services",
+    "lead": "I help organizations in the MENA region put software and artificial intelligence to work without losing control of their data: sovereign local AI deployments, e-commerce platforms with Saudi payments, dependable DevOps support, and practical AI training — delivered from Riyadh in Arabic and English.",
+    "servicesTitle": "What I Deliver",
+    "services": {
+      "sovereign": {
+        "icon": "cpu-fill",
+        "title": "Sovereign Local AI",
+        "tagline": "Your data, your hardware, your models.",
+        "description": "On-premise and private-cloud AI: local LLMs, RAG over your internal documents, and agentic workflows that run entirely inside your own infrastructure. Built for government, finance, and healthcare organizations that cannot — or choose not to — send data to external providers.",
+        "b1": "Hardware and model assessment for your real workloads",
+        "b2": "Air-gapped or in-country deployment, zero data egress",
+        "b3": "Private chat and document intelligence (RAG) for your teams",
+        "b4": "Fine-tuning, evaluation, and full handover with training",
+        "bestFor": "Government, finance, and healthcare organizations in KSA and the GCC"
+      },
+      "ecommerce": {
+        "icon": "bag-fill",
+        "title": "E-commerce Development",
+        "tagline": "Stores that sell, systems that sync.",
+        "description": "End-to-end e-commerce development: fast storefronts, Saudi payment integrations, inventory and ERP synchronization, and the boring-but-critical parts — reporting, security, and scale.",
+        "b1": "Custom storefronts (Vue, Node.js, .NET) or headless setups",
+        "b2": "Geidea, plus Mada, Apple Pay, STC Pay, and hyperpay integrations",
+        "b3": "Inventory, order, and ERP synchronization",
+        "b4": "Analytics, SEO foundations, and performance budgets",
+        "bestFor": "Retailers and D2C brands entering or scaling in the Saudi market"
+      },
+      "devops": {
+        "icon": "wrench-adjustable-circle-fill",
+        "title": "Software Support Services (DevOps)",
+        "tagline": "Keep it running, keep it improving.",
+        "description": "SLA-based support for software you already own: monitoring and alerting, CI/CD pipelines, cloud operations, security patching, and rescue for legacy systems nobody on your team fully understands anymore.",
+        "b1": "Monitoring, alerting, and incident response",
+        "b2": "CI/CD and infrastructure automation on Azure and GCP",
+        "b3": "Performance tuning and regular security patching",
+        "b4": "Documentation and knowledge transfer, always included",
+        "bestFor": "Teams whose product works but whose operations need a safety net"
+      },
+      "training": {
+        "icon": "mortarboard-fill",
+        "title": "AI Training",
+        "tagline": "Practical AI skills, not hype.",
+        "description": "Workshops and courses for teams and individuals: agentic coding with Claude Code, prompt and context engineering, automation with n8n, and AI for non-technical staff. Delivered in Arabic or English, in person in Riyadh or remotely.",
+        "b1": "Agentic coding and AI-assisted development for engineers",
+        "b2": "AI at work: practical automation for every department",
+        "b3": "Hands-on labs on real team workflows, not toy examples",
+        "b4": "Materials and follow-ups your staff can actually reuse",
+        "bestFor": "Organizations adopting AI across technical and non-technical teams"
+      }
+    },
+    "processTitle": "How I Work",
+    "process": {
+      "p1": "Discover",
+      "p1d": "We map your data, constraints, and goals — including what AI should not touch.",
+      "p2": "Design & Build",
+      "p2d": "Architecture and stack decisions, plus a working slice you can test early.",
+      "p3": "Deploy & Handover",
+      "p3d": "Live in your environment, with documentation and training included.",
+      "p4": "Support & Evolve",
+      "p4d": "SLAs, monitoring, and iteration long after go-live."
+    },
+    "faqTitle": "Frequently Asked Questions",
+    "faq": {
+      "q1": "What is sovereign local AI, and do I need it?",
+      "a1": "Sovereign local AI means large language models and AI workflows running on your own servers or in-country cloud, with no data leaving your control. You need it if you operate in regulated sectors such as government, finance, or healthcare, or if you simply want AI without sending sensitive data to external providers.",
+      "q2": "Does my data reach OpenAI, Anthropic, or any external cloud?",
+      "a2": "No, in a local deployment. Sovereign AI builds run open-weight models entirely on your infrastructure — air-gapped if required. Even in cloud-based builds, data residency in Saudi Arabia or the GCC is treated as a first-class requirement.",
+      "q3": "Which payment gateways can you integrate for Saudi e-commerce?",
+      "a3": "Geidea first — my e-commerce work includes Geidea gateway and partner-portal integrations — followed by hyperpay, Tap Payments, and Moyasar covering Mada, Apple Pay, STC Pay, Visa, and Mastercard, plus Stripe for international sales. Checkout, refunds, and reconciliation are part of every build.",
+      "q4": "Can you take over a system built by another team?",
+      "a4": "Yes — it is a common starting point. Work begins with an audit of code, infrastructure, and risks, then stabilizes operations under an SLA before improving anything.",
+      "q5": "In what languages and formats do you deliver AI training?",
+      "a5": "Training is delivered in Arabic or English, in person in Riyadh or remotely, for individuals and teams. Formats range from a two-hour practical session to multi-week programs with hands-on labs built on your real workflows.",
+      "q6": "How do we start working together?",
+      "a6": "Send a message through the contact form describing your organization and goal. Every engagement starts with a discovery conversation before any proposal or commitment."
+    },
+    "ctaTitle": "Discuss Your Project",
+    "ctaText": "Tell me about your organization and what you want to achieve — I reply personally, usually within 24 hours.",
+    "ctaButton": "Contact Me",
     "backToHome": "Back to Home"
   }
 }
